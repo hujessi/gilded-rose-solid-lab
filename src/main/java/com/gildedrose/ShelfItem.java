@@ -9,13 +9,12 @@ abstract class ShelfItem {
     protected static final int MIN_QUALITY = 0;
     protected static final int MAX_QUALITY = 50;
 
-    protected final Item item; // the goblin's Item, untouched, inside
+    protected final Item item;
 
     ShelfItem(Item item) {
         this.item = item;
     }
 
-    // the only place that looks at the name to pick the class
     static ShelfItem of(Item item) {
         if (item.name.equals(SULFURAS)) {
             return new LegendaryItem(item);
@@ -37,7 +36,7 @@ abstract class ShelfItem {
         item.sellIn = item.sellIn - 1;
     }
 
-    protected abstract void updateQuality(); // each kind of item fills this in
+    protected abstract void updateQuality(); 
 
     protected boolean hasPassedSellByDate() {
         return item.sellIn <= 0;
