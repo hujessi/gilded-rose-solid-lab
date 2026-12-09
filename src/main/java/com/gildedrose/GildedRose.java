@@ -37,11 +37,11 @@ class GildedRose {
         if (item.name.equals(AGED_BRIE)) {
             new AgedBrie(item).updateQuality();
         } else if (item.name.equals(BACKSTAGE_PASS)) {
-            updateBackstagePass(item);
+            new BackstagePass(item).updateQuality();
         } else if (item.name.startsWith(CONJURED)) {
-            decreaseQuality(item, hasPassedSellByDate(item) ? 4 : 2);
+            new ConjuredItem(item).updateQuality();
         } else {
-            decreaseQuality(item, hasPassedSellByDate(item) ? 2 : 1);
+            new NormalItem(item).updateQuality();
         }
     }
 
