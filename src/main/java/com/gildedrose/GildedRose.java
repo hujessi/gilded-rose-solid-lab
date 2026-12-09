@@ -1,5 +1,7 @@
 package com.gildedrose;
 
+import com.gildedrose.GildedRoseTest.AgedBrie;
+
 class GildedRose {
     private static final String AGED_BRIE = "Aged Brie";
     private static final String BACKSTAGE_PASS = "Backstage passes to a TAFKAL80ETC concert";
@@ -33,7 +35,7 @@ class GildedRose {
 
     private void updateItemQuality(Item item) {
         if (item.name.equals(AGED_BRIE)) {
-            increaseQuality(item, hasPassedSellByDate(item) ? 2 : 1);
+            new AgedBrie(item).updateQuality();
         } else if (item.name.equals(BACKSTAGE_PASS)) {
             updateBackstagePass(item);
         } else if (item.name.startsWith(CONJURED)) {
