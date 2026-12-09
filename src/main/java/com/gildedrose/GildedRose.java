@@ -5,6 +5,7 @@ class GildedRose {
     private static final String BACKSTAGE_PASS = "Backstage passes to a TAFKAL80ETC concert";
     private static final String SULFURAS = "Sulfuras, Hand of Ragnaros";
     private static final String CONJURED = "Conjured";
+    private static final String FRESH_FISH = "Fresh Fish";
 
     private static final int MIN_QUALITY = 0;
     private static final int MAX_QUALITY = 50;
@@ -19,7 +20,10 @@ class GildedRose {
 
     public void updateQuality() {
         for (Item item : items) {
+            int qualityBefore = item.quality;
             endOfDay(item);
+            if (qualityBefore > 0 && item.quality == 0) {
+            }
         }
     }
 
@@ -38,6 +42,8 @@ class GildedRose {
             updateBackstagePass(item);
         } else if (item.name.startsWith(CONJURED)) {
             decreaseQuality(item, hasPassedSellByDate(item) ? 4 : 2);
+        } else if (item.name.equals(FRESH_FISH)) {
+            decreaseQuality(item, hasPassedSellByDate(item) ? 0 : 3);
         } else {
             decreaseQuality(item, hasPassedSellByDate(item) ? 2 : 1);
         }
